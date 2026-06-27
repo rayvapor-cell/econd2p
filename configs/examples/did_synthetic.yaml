@@ -1,0 +1,33 @@
+﻿project: did_synthetic_policy
+workdir: "tests/fixtures/synthetic/did_synthetic"
+data: did_synthetic.csv
+
+design: did
+roles:
+  unit: unit_id
+  time: year
+  outcome: y
+  treatment: treated
+  controls: [x]
+  cluster: unit_id
+
+transforms:
+  outcome_is_log: false
+  treatment_is_log: false
+
+design_params:
+  treat_start: treat_start
+  pre_window: 4
+  control_group: notyet
+
+claim:
+  sign: negative
+  kind: level
+  magnitude: -0.30
+  label: "effect of the synthetic policy on outcome y"
+
+review:
+  reviewers: []
+  seams: []
+
+title_hint: "Synthetic DiD policy example"

@@ -1,0 +1,31 @@
+﻿project: cross_section_synthetic_education
+workdir: "tests/fixtures/synthetic/cross_section_synthetic"
+data: cross_section_synthetic.csv
+
+design: cross_section
+roles:
+  outcome: wages
+  treatment: schooling
+  controls: [experience, female]
+
+transforms:
+  outcome_is_log: false
+  treatment_is_log: false
+
+design_params:
+  placebo_outcome: height
+  influence_trim_percent: 1
+  oster_rmax: 1.3
+  multiple_testing_m: 2
+
+claim:
+  sign: positive
+  kind: level
+  magnitude: 0.18
+  label: "association between schooling and wages"
+
+review:
+  reviewers: []
+  seams: []
+
+title_hint: "Synthetic cross-sectional OLS example"

@@ -1,0 +1,57 @@
+schema_version: econd2p.standard.v1
+name: econ_default
+rules:
+  - id: contract_clean
+    metric: contract_error_count
+    operator: eq
+    value: 0
+    severity: gate
+    message: Statistical artifacts must satisfy their contracts.
+  - id: verdict_resolved
+    metric: verdict_resolved
+    operator: eq
+    value: true
+    severity: gate
+    message: Decisive checks must resolve before substantive writing.
+  - id: decisive_results_available
+    metric: decisive_unavailable_count
+    operator: eq
+    value: 0
+    severity: gate
+    message: Every decisive statistical gate must have a result or an explicit waiver.
+  - id: decisive_failures_absent
+    metric: decisive_failure_count
+    operator: eq
+    value: 0
+    severity: gate
+    message: A decisive statistical failure blocks advancement unless explicitly waived.
+  - id: results_nonempty
+    metric: result_row_count
+    operator: ge
+    value: 1
+    severity: gate
+    message: The tidy results artifact must contain at least one row.
+  - id: writer_numeric_provenance
+    metric: writer_provenance_ok
+    operator: eq
+    value: true
+    severity: gate
+    message: Every empirical number in the draft must trace to the results artifact.
+  - id: sample_size_review
+    metric: minimum_observations
+    operator: ge
+    value: 30
+    severity: review
+    message: Smaller effective samples require explicit finite-sample justification.
+  - id: reviewer_disagreement
+    metric: review_disagreement_count
+    operator: eq
+    value: 0
+    severity: review
+    message: Reviewer disagreement requires a recorded disposition.
+  - id: assumption_review_confirmed
+    metric: assumption_review_count
+    operator: eq
+    value: 0
+    severity: review
+    message: Each non-testable identifying assumption requires a recorded human confirmation.

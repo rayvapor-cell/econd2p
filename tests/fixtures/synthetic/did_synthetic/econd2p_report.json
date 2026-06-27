@@ -1,0 +1,224 @@
+{
+  "status": "ok",
+  "project": "did_synthetic_policy",
+  "ran_stata": false,
+  "runner": null,
+  "dofile": "tests/fixtures/synthetic/did_synthetic\\econd2p_gen.do",
+  "results_csv": "tests/fixtures/synthetic/did_synthetic\\econd2p_results.csv",
+  "checks_json": "tests/fixtures/synthetic/did_synthetic\\econd2p_checks.json",
+  "verdict_json": "tests/fixtures/synthetic/did_synthetic\\econd2p_verdict.json",
+  "verdict": {
+    "label": "ROBUST",
+    "directive": "assert",
+    "headline_coef": -0.2664521299265104,
+    "core_failures": [],
+    "survivors": [
+      "alternative_estimator",
+      "magnitude",
+      "placebo",
+      "pretrend"
+    ],
+    "undetermined_reasons": [],
+    "summary": "Headline level = -0.266. Verdict: ROBUST. 0 of 9 checks fail; core failures: none; undetermined: none; survives: alternative_estimator, magnitude, placebo, pretrend.",
+    "checks": [
+      {
+        "check": "baseline",
+        "status": "PASS",
+        "message": "TWFE DiD level = -0.266 (p=0.000)",
+        "coef": -0.2664521299265104,
+        "p": 7.87928827724e-11,
+        "extra": {}
+      },
+      {
+        "check": "event_pre_joint",
+        "status": "PASS",
+        "message": "pre-treatment leads not jointly significant (p=0.657)",
+        "coef": null,
+        "p": 0.6569048639142865,
+        "extra": {}
+      },
+      {
+        "check": "csdid",
+        "status": "PASS",
+        "message": "staggered-robust ATT agrees (-0.278, p=0.000)",
+        "coef": -0.2779870871862023,
+        "p": 6.91880150955e-29,
+        "extra": {}
+      },
+      {
+        "check": "bacon_negative_weight",
+        "status": "NA",
+        "message": "Bacon diagnostic produced no negative-weight share",
+        "coef": null,
+        "p": null,
+        "extra": {}
+      },
+      {
+        "check": "placebo_time",
+        "status": "PASS",
+        "message": "time placebo null (p=0.446)",
+        "coef": -0.0162544759049862,
+        "p": 0.4462110468640268,
+        "extra": {}
+      },
+      {
+        "check": "magnitude",
+        "status": "PASS",
+        "message": "implied effect is consistent with treated change (ratio 1.16)",
+        "coef": null,
+        "p": null,
+        "extra": {
+          "implied": -0.2664521299265104,
+          "actual": -0.2306666572888693,
+          "ratio": 1.155139338551328
+        }
+      },
+      {
+        "check": "parallel_trends_assumption",
+        "status": "NA",
+        "message": "a non-rejection of pre-trends does not prove parallel counterfactual trends; human review is required",
+        "coef": null,
+        "p": null,
+        "extra": {}
+      },
+      {
+        "check": "no_anticipation",
+        "status": "NA",
+        "message": "absence of anticipatory treatment effects is a substantive assumption requiring review",
+        "coef": null,
+        "p": null,
+        "extra": {}
+      },
+      {
+        "check": "sutva",
+        "status": "NA",
+        "message": "spillovers and treatment-version consistency cannot be established by the statistical battery alone",
+        "coef": null,
+        "p": null,
+        "extra": {}
+      }
+    ]
+  },
+  "manuscript": "tests/fixtures/synthetic/did_synthetic\\econd2p_paper.tex",
+  "compile": null,
+  "pdf": null,
+  "standards_json": "tests/fixtures/synthetic/did_synthetic\\econd2p_standards.json",
+  "standards": {
+    "schema_version": "econd2p.contracts.v1",
+    "name": "econ_default",
+    "source": "/path/to/workdir\\econd2p\\econd2p\\standards\\econ_default.yaml",
+    "gate_passed": true,
+    "failures": [],
+    "review_items": [
+      "assumption_review_confirmed"
+    ],
+    "metrics": {
+      "result_row_count": 6,
+      "minimum_observations": 54.0,
+      "contract_error_count": 0,
+      "verdict_label": "ROBUST",
+      "verdict_resolved": true,
+      "decisive_unavailable_count": 0,
+      "decisive_failure_count": 0,
+      "assumption_review_count": 3,
+      "writer_provenance_ok": true,
+      "review_disagreement_count": 0
+    },
+    "rules": [
+      {
+        "id": "contract_clean",
+        "metric": "contract_error_count",
+        "operator": "eq",
+        "expected": 0,
+        "observed": 0,
+        "severity": "gate",
+        "status": "PASS",
+        "message": "Statistical artifacts must satisfy their contracts."
+      },
+      {
+        "id": "verdict_resolved",
+        "metric": "verdict_resolved",
+        "operator": "eq",
+        "expected": true,
+        "observed": true,
+        "severity": "gate",
+        "status": "PASS",
+        "message": "Decisive checks must resolve before substantive writing."
+      },
+      {
+        "id": "decisive_results_available",
+        "metric": "decisive_unavailable_count",
+        "operator": "eq",
+        "expected": 0,
+        "observed": 0,
+        "severity": "gate",
+        "status": "PASS",
+        "message": "Every decisive statistical gate must have a result or an explicit waiver."
+      },
+      {
+        "id": "decisive_failures_absent",
+        "metric": "decisive_failure_count",
+        "operator": "eq",
+        "expected": 0,
+        "observed": 0,
+        "severity": "gate",
+        "status": "PASS",
+        "message": "A decisive statistical failure blocks advancement unless explicitly waived."
+      },
+      {
+        "id": "results_nonempty",
+        "metric": "result_row_count",
+        "operator": "ge",
+        "expected": 1,
+        "observed": 6,
+        "severity": "gate",
+        "status": "PASS",
+        "message": "The tidy results artifact must contain at least one row."
+      },
+      {
+        "id": "writer_numeric_provenance",
+        "metric": "writer_provenance_ok",
+        "operator": "eq",
+        "expected": true,
+        "observed": true,
+        "severity": "gate",
+        "status": "PASS",
+        "message": "Every empirical number in the draft must trace to the results artifact."
+      },
+      {
+        "id": "sample_size_review",
+        "metric": "minimum_observations",
+        "operator": "ge",
+        "expected": 30,
+        "observed": 54.0,
+        "severity": "review",
+        "status": "PASS",
+        "message": "Smaller effective samples require explicit finite-sample justification."
+      },
+      {
+        "id": "reviewer_disagreement",
+        "metric": "review_disagreement_count",
+        "operator": "eq",
+        "expected": 0,
+        "observed": 0,
+        "severity": "review",
+        "status": "PASS",
+        "message": "Reviewer disagreement requires a recorded disposition."
+      },
+      {
+        "id": "assumption_review_confirmed",
+        "metric": "assumption_review_count",
+        "operator": "eq",
+        "expected": 0,
+        "observed": 3,
+        "severity": "review",
+        "status": "REVIEW",
+        "message": "Each non-testable identifying assumption requires a recorded human confirmation."
+      }
+    ]
+  },
+  "reviews": {},
+  "decisions": [],
+  "problems": [],
+  "contract_issues": []
+}

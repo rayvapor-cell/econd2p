@@ -1,0 +1,93 @@
+{
+  "label": "ROBUST",
+  "directive": "assert",
+  "headline_coef": -0.2664521299265104,
+  "core_failures": [],
+  "survivors": [
+    "alternative_estimator",
+    "magnitude",
+    "placebo",
+    "pretrend"
+  ],
+  "undetermined_reasons": [],
+  "summary": "Headline level = -0.266. Verdict: ROBUST. 0 of 9 checks fail; core failures: none; undetermined: none; survives: alternative_estimator, magnitude, placebo, pretrend.",
+  "checks": [
+    {
+      "check": "baseline",
+      "status": "PASS",
+      "message": "TWFE DiD level = -0.266 (p=0.000)",
+      "coef": -0.2664521299265104,
+      "p": 7.87928827724e-11,
+      "extra": {}
+    },
+    {
+      "check": "event_pre_joint",
+      "status": "PASS",
+      "message": "pre-treatment leads not jointly significant (p=0.657)",
+      "coef": null,
+      "p": 0.6569048639142865,
+      "extra": {}
+    },
+    {
+      "check": "csdid",
+      "status": "PASS",
+      "message": "staggered-robust ATT agrees (-0.278, p=0.000)",
+      "coef": -0.2779870871862023,
+      "p": 6.91880150955e-29,
+      "extra": {}
+    },
+    {
+      "check": "bacon_negative_weight",
+      "status": "NA",
+      "message": "Bacon diagnostic produced no negative-weight share",
+      "coef": null,
+      "p": null,
+      "extra": {}
+    },
+    {
+      "check": "placebo_time",
+      "status": "PASS",
+      "message": "time placebo null (p=0.446)",
+      "coef": -0.0162544759049862,
+      "p": 0.4462110468640268,
+      "extra": {}
+    },
+    {
+      "check": "magnitude",
+      "status": "PASS",
+      "message": "implied effect is consistent with treated change (ratio 1.16)",
+      "coef": null,
+      "p": null,
+      "extra": {
+        "implied": -0.2664521299265104,
+        "actual": -0.2306666572888693,
+        "ratio": 1.155139338551328
+      }
+    },
+    {
+      "check": "parallel_trends_assumption",
+      "status": "NA",
+      "message": "a non-rejection of pre-trends does not prove parallel counterfactual trends; human review is required",
+      "coef": null,
+      "p": null,
+      "extra": {}
+    },
+    {
+      "check": "no_anticipation",
+      "status": "NA",
+      "message": "absence of anticipatory treatment effects is a substantive assumption requiring review",
+      "coef": null,
+      "p": null,
+      "extra": {}
+    },
+    {
+      "check": "sutva",
+      "status": "NA",
+      "message": "spillovers and treatment-version consistency cannot be established by the statistical battery alone",
+      "coef": null,
+      "p": null,
+      "extra": {}
+    }
+  ],
+  "schema_version": "econd2p.contracts.v1"
+}

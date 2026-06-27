@@ -1,0 +1,35 @@
+﻿project: iv_synthetic_training
+workdir: "tests/fixtures/synthetic/iv_synthetic"
+data: iv_synthetic.csv
+
+design: iv
+roles:
+  unit: school_id
+  time: year
+  outcome: earnings
+  treatment: training_hours
+  controls: [prior_score]
+  cluster: school_id
+
+transforms:
+  outcome_is_log: false
+  treatment_is_log: false
+
+design_params:
+  instruments: [distance_center, lottery_offer]
+  primary_instrument: distance_center
+  absorb: [school_id, year]
+  expected_first_stage_sign: positive
+  weak_f_min: 10
+
+claim:
+  sign: positive
+  kind: level
+  magnitude: 0.40
+  label: "effect of training hours on earnings"
+
+review:
+  reviewers: []
+  seams: []
+
+title_hint: "Synthetic instrumental-variables example"

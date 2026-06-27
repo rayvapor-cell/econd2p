@@ -1,0 +1,92 @@
+{
+  "label": "ROBUST",
+  "directive": "assert",
+  "headline_coef": 0.4077108569382233,
+  "core_failures": [],
+  "survivors": [
+    "alternative_estimator",
+    "reduced_form",
+    "weak_instrument"
+  ],
+  "undetermined_reasons": [],
+  "summary": "Headline level = 0.408. Verdict: ROBUST. core failures: none; undetermined: none; survives: alternative_estimator, reduced_form, weak_instrument.",
+  "checks": [
+    {
+      "check": "baseline",
+      "status": "PASS",
+      "message": "2SLS level = 0.408 (p=0.000)",
+      "coef": 0.4077108569382233,
+      "p": 2.00244051485e-13,
+      "extra": {}
+    },
+    {
+      "check": "first_stage",
+      "status": "PASS",
+      "message": "effective first-stage F=252.82",
+      "coef": null,
+      "p": null,
+      "extra": {
+        "effective_f": 252.8223506643379
+      }
+    },
+    {
+      "check": "anderson_rubin",
+      "status": "NA",
+      "message": "Anderson-Rubin result not produced",
+      "coef": null,
+      "p": null,
+      "extra": {}
+    },
+    {
+      "check": "liml",
+      "status": "PASS",
+      "message": "LIML agrees with 2SLS (0.408, p=0.000)",
+      "coef": 0.4077102530846978,
+      "p": 2.00309105724e-13,
+      "extra": {}
+    },
+    {
+      "check": "reduced_form",
+      "status": "PASS",
+      "message": "reduced form has the expected sign (0.294, p=0.000)",
+      "coef": 0.2944368311641472,
+      "p": 1.7198463796e-11,
+      "extra": {}
+    },
+    {
+      "check": "ols_gap",
+      "status": "PASS",
+      "message": "OLS-IV comparison recorded (OLS=0.413, IV=0.408)",
+      "coef": 0.4131771125095328,
+      "p": 2.58637151862e-13,
+      "extra": {
+        "iv": 0.4077108569382233
+      }
+    },
+    {
+      "check": "hansen_j",
+      "status": "PASS",
+      "message": "Hansen J does not reject (p=0.920); this does not prove exclusion",
+      "coef": null,
+      "p": 0.9200274325575137,
+      "extra": {}
+    },
+    {
+      "check": "exclusion_restriction",
+      "status": "NA",
+      "message": "instrument relevance is testable, but exclusion must be justified substantively and reviewed by a human",
+      "coef": null,
+      "p": null,
+      "extra": {}
+    },
+    {
+      "check": "monotonicity",
+      "status": "NA",
+      "message": "the no-defiers/monotonicity condition is a substantive assumption requiring human review",
+      "coef": null,
+      "p": null,
+      "extra": {}
+    }
+  ],
+  "schema_version": "econd2p.contracts.v1"
+}

@@ -1,0 +1,82 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+.eggs/
+*.egg-info/
+*.egg
+MANIFEST
+
+# ---- Virtual environments ----
+.venv/
+venv/
+env/
+ENV/
+.env
+.env.*
+!.env.example
+
+# ---- Test / tooling caches ----
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# ---- IDE / editor ----
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ---- OS cruft ----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Local agent / assistant state (DO NOT COMMIT) ----
+.claude/
+.codex/
+
+# ---- Developer working snapshots / backups (DO NOT COMMIT) ----
+.codex_backup_*/
+*_backup_*/
+tmp_*/
+*.bak
+*.orig
+
+# ---- Internal dev planning log (decision: keep private, do NOT publish) ----
+DEVPLAN_v2.md
+
+# ---- econd2p transient run outputs (anchored to repo root; keep tests/ fixtures tracked) ----
+/econd2p_gen.log
+/econd2p_results.csv
+/econd2p_results.dta
+/econd2p_paper.pdf
+/econd2p_paper.tex
+/econd2p_checks.json
+/econd2p_verdict.json
+/econd2p_report.json
+/econd2p_standards.json
+/econd2p_decision_*.json
+/econd2p_decision_*.txt
+*.dta
+
+# ---- LaTeX build artifacts ----
+*.aux
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg

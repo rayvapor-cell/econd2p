@@ -1,0 +1,207 @@
+{
+  "status": "ok",
+  "project": "cross_section_synthetic_education",
+  "ran_stata": false,
+  "runner": null,
+  "dofile": "tests/fixtures/synthetic/cross_section_synthetic\\econd2p_gen.do",
+  "results_csv": "tests/fixtures/synthetic/cross_section_synthetic\\econd2p_results.csv",
+  "checks_json": "tests/fixtures/synthetic/cross_section_synthetic\\econd2p_checks.json",
+  "verdict_json": "tests/fixtures/synthetic/cross_section_synthetic\\econd2p_verdict.json",
+  "verdict": {
+    "label": "ROBUST",
+    "directive": "assert",
+    "headline_coef": 0.6233990279319402,
+    "core_failures": [],
+    "survivors": [
+      "functional_form",
+      "influence",
+      "multiple_testing",
+      "placebo",
+      "selection_sensitivity"
+    ],
+    "undetermined_reasons": [],
+    "summary": "Headline level = 0.623. Verdict: ROBUST. core failures: none; undetermined: none; survives: functional_form, influence, multiple_testing, placebo, selection_sensitivity.",
+    "checks": [
+      {
+        "check": "baseline",
+        "status": "PASS",
+        "message": "robust OLS level = 0.623 (p=0.000)",
+        "coef": 0.6233990279319402,
+        "p": 1.16552265582e-30,
+        "extra": {}
+      },
+      {
+        "check": "functional_form",
+        "status": "PASS",
+        "message": "functional-form alternative agrees in sign and significance (0.047, p=0.000)",
+        "coef": 0.0473264870435273,
+        "p": 2.48764222e-116,
+        "extra": {}
+      },
+      {
+        "check": "placebo_outcome",
+        "status": "PASS",
+        "message": "placebo outcome is null (p=0.669)",
+        "coef": -0.1009234993785328,
+        "p": 0.6685441997912616,
+        "extra": {}
+      },
+      {
+        "check": "influence_trim",
+        "status": "PASS",
+        "message": "estimate survives influence trimming (0.623, p=0.000)",
+        "coef": 0.6233990279319402,
+        "p": 1.16552265582e-30,
+        "extra": {}
+      },
+      {
+        "check": "oster_delta",
+        "status": "PASS",
+        "message": "Oster delta=2.22; this is informative, not proof against omitted variables",
+        "coef": null,
+        "p": null,
+        "extra": {
+          "delta": 2.223865247889683
+        }
+      },
+      {
+        "check": "multiple_testing",
+        "status": "PASS",
+        "message": "claim survives multiplicity adjustment (p=0.000)",
+        "coef": 0.6233990279319402,
+        "p": 2.33104531164e-30,
+        "extra": {}
+      },
+      {
+        "check": "selection_unobservables",
+        "status": "NA",
+        "message": "selection on unobservables cannot be ruled out by OLS sensitivity statistics and requires substantive review",
+        "coef": null,
+        "p": null,
+        "extra": {}
+      }
+    ]
+  },
+  "manuscript": "tests/fixtures/synthetic/cross_section_synthetic\\econd2p_paper.tex",
+  "compile": null,
+  "pdf": null,
+  "standards_json": "tests/fixtures/synthetic/cross_section_synthetic\\econd2p_standards.json",
+  "standards": {
+    "schema_version": "econd2p.contracts.v1",
+    "name": "econ_default",
+    "source": "/path/to/workdir\\econd2p\\econd2p\\standards\\econ_default.yaml",
+    "gate_passed": true,
+    "failures": [],
+    "review_items": [
+      "assumption_review_confirmed"
+    ],
+    "metrics": {
+      "result_row_count": 6,
+      "minimum_observations": 60.0,
+      "contract_error_count": 0,
+      "verdict_label": "ROBUST",
+      "verdict_resolved": true,
+      "decisive_unavailable_count": 0,
+      "decisive_failure_count": 0,
+      "assumption_review_count": 1,
+      "writer_provenance_ok": true,
+      "review_disagreement_count": 0
+    },
+    "rules": [
+      {
+        "id": "contract_clean",
+        "metric": "contract_error_count",
+        "operator": "eq",
+        "expected": 0,
+        "observed": 0,
+        "severity": "gate",
+        "status": "PASS",
+        "message": "Statistical artifacts must satisfy their contracts."
+      },
+      {
+        "id": "verdict_resolved",
+        "metric": "verdict_resolved",
+        "operator": "eq",
+        "expected": true,
+        "observed": true,
+        "severity": "gate",
+        "status": "PASS",
+        "message": "Decisive checks must resolve before substantive writing."
+      },
+      {
+        "id": "decisive_results_available",
+        "metric": "decisive_unavailable_count",
+        "operator": "eq",
+        "expected": 0,
+        "observed": 0,
+        "severity": "gate",
+        "status": "PASS",
+        "message": "Every decisive statistical gate must have a result or an explicit waiver."
+      },
+      {
+        "id": "decisive_failures_absent",
+        "metric": "decisive_failure_count",
+        "operator": "eq",
+        "expected": 0,
+        "observed": 0,
+        "severity": "gate",
+        "status": "PASS",
+        "message": "A decisive statistical failure blocks advancement unless explicitly waived."
+      },
+      {
+        "id": "results_nonempty",
+        "metric": "result_row_count",
+        "operator": "ge",
+        "expected": 1,
+        "observed": 6,
+        "severity": "gate",
+        "status": "PASS",
+        "message": "The tidy results artifact must contain at least one row."
+      },
+      {
+        "id": "writer_numeric_provenance",
+        "metric": "writer_provenance_ok",
+        "operator": "eq",
+        "expected": true,
+        "observed": true,
+        "severity": "gate",
+        "status": "PASS",
+        "message": "Every empirical number in the draft must trace to the results artifact."
+      },
+      {
+        "id": "sample_size_review",
+        "metric": "minimum_observations",
+        "operator": "ge",
+        "expected": 30,
+        "observed": 60.0,
+        "severity": "review",
+        "status": "PASS",
+        "message": "Smaller effective samples require explicit finite-sample justification."
+      },
+      {
+        "id": "reviewer_disagreement",
+        "metric": "review_disagreement_count",
+        "operator": "eq",
+        "expected": 0,
+        "observed": 0,
+        "severity": "review",
+        "status": "PASS",
+        "message": "Reviewer disagreement requires a recorded disposition."
+      },
+      {
+        "id": "assumption_review_confirmed",
+        "metric": "assumption_review_count",
+        "operator": "eq",
+        "expected": 0,
+        "observed": 1,
+        "severity": "review",
+        "status": "REVIEW",
+        "message": "Each non-testable identifying assumption requires a recorded human confirmation."
+      }
+    ]
+  },
+  "reviews": {},
+  "decisions": [],
+  "problems": [],
+  "contract_issues": []
+}

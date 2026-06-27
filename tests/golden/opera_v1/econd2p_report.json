@@ -1,0 +1,103 @@
+{
+  "status": "ok",
+  "project": "opera_media_substitution",
+  "ran_stata": false,
+  "dofile": "/path/to/workdir\\econd2p_gen.do",
+  "results_csv": "/path/to/workdir\\econd2p_results.csv",
+  "checks_json": "/path/to/workdir\\econd2p_checks.json",
+  "verdict_json": "/path/to/workdir\\econd2p_verdict.json",
+  "verdict": {
+    "label": "FAILED",
+    "directive": "null",
+    "headline_coef": -1.105703205576283,
+    "core_failures": [
+      "unit_trends",
+      "functional_form",
+      "placebo",
+      "magnitude"
+    ],
+    "survivors": [
+      "leave_one_out"
+    ],
+    "undetermined_reasons": [],
+    "summary": "Headline elasticity = -1.106. Verdict: FAILED. 6 of 8 checks fail; core failures: unit_trends, functional_form, placebo, magnitude; survives: leave_one_out.",
+    "checks": [
+      {
+        "check": "baseline",
+        "status": "PASS",
+        "message": "baseline elasticity = -1.106 (p=0.018)",
+        "coef": -1.105703205576283,
+        "p": 0.0180417726018505,
+        "extra": {}
+      },
+      {
+        "check": "unit_trends_linear",
+        "status": "FAIL",
+        "message": "loses significance under unit linear trends (-0.242, p=0.587)",
+        "coef": -0.2423156751866614,
+        "p": 0.5868393389878783,
+        "extra": {}
+      },
+      {
+        "check": "unit_trends_quadratic",
+        "status": "FAIL",
+        "message": "loses significance under unit quadratic trends (-0.246, p=0.659)",
+        "coef": -0.2459389412714429,
+        "p": 0.6585772630248286,
+        "extra": {}
+      },
+      {
+        "check": "ppml",
+        "status": "FAIL",
+        "message": "PPML insignificant (-0.601, p=0.377) -> headline partly a log-transform artifact",
+        "coef": -0.6009190913429979,
+        "p": 0.3769875584888722,
+        "extra": {}
+      },
+      {
+        "check": "ppml_trends",
+        "status": "FAIL",
+        "message": "PPML+trends sign flips (0.908, p=0.160)",
+        "coef": 0.9076968496743585,
+        "p": 0.1602826832269653,
+        "extra": {}
+      },
+      {
+        "check": "placebo_lead",
+        "status": "FAIL",
+        "message": "placebo fires: future treatment predicts current outcome (-1.301, p=0.008) -> pre-trend/reverse causality",
+        "coef": -1.3014216370561,
+        "p": 0.0075429124017162,
+        "extra": {}
+      },
+      {
+        "check": "leave_one_out",
+        "status": "PASS",
+        "message": "stable to dropping any single cluster (significant in 97%, range [-1.26, -0.87])",
+        "coef": null,
+        "p": null,
+        "extra": {
+          "share": 0.967741935483871,
+          "lo": -1.256617861587618,
+          "hi": -0.8684926335668831
+        }
+      },
+      {
+        "check": "magnitude",
+        "status": "FAIL",
+        "message": "headline implies long-run change of -2.19 log pts (~-89%) but the actual aggregate change was ~flat (+0.062)",
+        "coef": null,
+        "p": null,
+        "extra": {
+          "implied": -2.185108505289128,
+          "actual": 0.0617466790601613,
+          "ratio": -35.38827575099421
+        }
+      }
+    ]
+  },
+  "manuscript": "/path/to/workdir\\econd2p_paper.tex",
+  "reviews": {},
+  "problems": [],
+  "contract_issues": []
+}

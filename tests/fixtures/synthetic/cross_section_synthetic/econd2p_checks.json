@@ -1,0 +1,84 @@
+{
+  "checks": [
+    {
+      "check": "baseline",
+      "status": "PASS",
+      "message": "robust OLS level = 0.623 (p=0.000)",
+      "coef": 0.6233990279319402,
+      "p": 1.16552265582e-30,
+      "extra": {},
+      "kind": "statistical_gate",
+      "decisive": false,
+      "inverted": false
+    },
+    {
+      "check": "functional_form",
+      "status": "PASS",
+      "message": "functional-form alternative agrees in sign and significance (0.047, p=0.000)",
+      "coef": 0.0473264870435273,
+      "p": 2.48764222e-116,
+      "extra": {},
+      "kind": "statistical_gate",
+      "decisive": true,
+      "inverted": false
+    },
+    {
+      "check": "placebo_outcome",
+      "status": "PASS",
+      "message": "placebo outcome is null (p=0.669)",
+      "coef": -0.1009234993785328,
+      "p": 0.6685441997912616,
+      "extra": {},
+      "kind": "statistical_gate",
+      "decisive": true,
+      "inverted": true
+    },
+    {
+      "check": "influence_trim",
+      "status": "PASS",
+      "message": "estimate survives influence trimming (0.623, p=0.000)",
+      "coef": 0.6233990279319402,
+      "p": 1.16552265582e-30,
+      "extra": {},
+      "kind": "statistical_gate",
+      "decisive": false,
+      "inverted": false
+    },
+    {
+      "check": "oster_delta",
+      "status": "PASS",
+      "message": "Oster delta=2.22; this is informative, not proof against omitted variables",
+      "coef": null,
+      "p": null,
+      "extra": {
+        "delta": 2.223865247889683
+      },
+      "kind": "statistical_gate",
+      "decisive": false,
+      "inverted": false
+    },
+    {
+      "check": "multiple_testing",
+      "status": "PASS",
+      "message": "claim survives multiplicity adjustment (p=0.000)",
+      "coef": 0.6233990279319402,
+      "p": 2.33104531164e-30,
+      "extra": {},
+      "kind": "statistical_gate",
+      "decisive": false,
+      "inverted": false
+    },
+    {
+      "check": "selection_unobservables",
+      "status": "NA",
+      "message": "selection on unobservables cannot be ruled out by OLS sensitivity statistics and requires substantive review",
+      "coef": null,
+      "p": null,
+      "extra": {},
+      "kind": "assumption_review",
+      "decisive": false,
+      "inverted": false
+    }
+  ],
+  "schema_version": "econd2p.contracts.v1"
+}

@@ -1,0 +1,40 @@
+# Dogfood spec: the opera media-substitution panel.
+# econd2p run on this must reach the honest verdict (FAILED -> null) that
+# data-to-paper missed when it wrote a confident substitution paper around -1.1.
+project: opera_media_substitution
+workdir: "/path/to/your/workdir"
+data: opera.csv
+
+unit: province_id
+time: year
+
+outcome: ln_xiqu_guanzhong_perca     # log per-capita live broad-xiqu attendance
+outcome_is_log: true
+treatment: ln_internet_users_perca   # log internet penetration
+treatment_is_log: true
+controls: [lngdp_r79, lnpopu, lnur, lnodr]
+
+estimator: panel_fe
+cluster: province_id
+
+claim:
+  sign: negative
+  kind: elasticity
+  magnitude: -1.106
+  label: "internet-penetration elasticity of live xiqu attendance"
+
+robustness:
+  unit_trends: [linear, quadratic]
+  functional_form: [ppml]
+  placebo_lead: true
+  leave_one_out: true
+  wild_bootstrap: true
+  magnitude_reconciliation: true
+
+inference: [cluster, driscoll_kraay, wild_bootstrap]
+
+journal: "Information Economics and Policy"
+title_hint: "Media expansion and the demand for live cultural performances"
+
+reviewers: [gpt, gemini, claude]
+review_seams: [spec, results]

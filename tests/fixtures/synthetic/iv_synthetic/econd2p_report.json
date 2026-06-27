@@ -1,0 +1,223 @@
+{
+  "status": "ok",
+  "project": "iv_synthetic_training",
+  "ran_stata": false,
+  "runner": null,
+  "dofile": "tests/fixtures/synthetic/iv_synthetic\\econd2p_gen.do",
+  "results_csv": "tests/fixtures/synthetic/iv_synthetic\\econd2p_results.csv",
+  "checks_json": "tests/fixtures/synthetic/iv_synthetic\\econd2p_checks.json",
+  "verdict_json": "tests/fixtures/synthetic/iv_synthetic\\econd2p_verdict.json",
+  "verdict": {
+    "label": "ROBUST",
+    "directive": "assert",
+    "headline_coef": 0.4077108569382233,
+    "core_failures": [],
+    "survivors": [
+      "alternative_estimator",
+      "reduced_form",
+      "weak_instrument"
+    ],
+    "undetermined_reasons": [],
+    "summary": "Headline level = 0.408. Verdict: ROBUST. core failures: none; undetermined: none; survives: alternative_estimator, reduced_form, weak_instrument.",
+    "checks": [
+      {
+        "check": "baseline",
+        "status": "PASS",
+        "message": "2SLS level = 0.408 (p=0.000)",
+        "coef": 0.4077108569382233,
+        "p": 2.00244051485e-13,
+        "extra": {}
+      },
+      {
+        "check": "first_stage",
+        "status": "PASS",
+        "message": "effective first-stage F=252.82",
+        "coef": null,
+        "p": null,
+        "extra": {
+          "effective_f": 252.8223506643379
+        }
+      },
+      {
+        "check": "anderson_rubin",
+        "status": "NA",
+        "message": "Anderson-Rubin result not produced",
+        "coef": null,
+        "p": null,
+        "extra": {}
+      },
+      {
+        "check": "liml",
+        "status": "PASS",
+        "message": "LIML agrees with 2SLS (0.408, p=0.000)",
+        "coef": 0.4077102530846978,
+        "p": 2.00309105724e-13,
+        "extra": {}
+      },
+      {
+        "check": "reduced_form",
+        "status": "PASS",
+        "message": "reduced form has the expected sign (0.294, p=0.000)",
+        "coef": 0.2944368311641472,
+        "p": 1.7198463796e-11,
+        "extra": {}
+      },
+      {
+        "check": "ols_gap",
+        "status": "PASS",
+        "message": "OLS-IV comparison recorded (OLS=0.413, IV=0.408)",
+        "coef": 0.4131771125095328,
+        "p": 2.58637151862e-13,
+        "extra": {
+          "iv": 0.4077108569382233
+        }
+      },
+      {
+        "check": "hansen_j",
+        "status": "PASS",
+        "message": "Hansen J does not reject (p=0.920); this does not prove exclusion",
+        "coef": null,
+        "p": 0.9200274325575137,
+        "extra": {}
+      },
+      {
+        "check": "exclusion_restriction",
+        "status": "NA",
+        "message": "instrument relevance is testable, but exclusion must be justified substantively and reviewed by a human",
+        "coef": null,
+        "p": null,
+        "extra": {}
+      },
+      {
+        "check": "monotonicity",
+        "status": "NA",
+        "message": "the no-defiers/monotonicity condition is a substantive assumption requiring human review",
+        "coef": null,
+        "p": null,
+        "extra": {}
+      }
+    ]
+  },
+  "manuscript": "tests/fixtures/synthetic/iv_synthetic\\econd2p_paper.tex",
+  "compile": null,
+  "pdf": null,
+  "standards_json": "tests/fixtures/synthetic/iv_synthetic\\econd2p_standards.json",
+  "standards": {
+    "schema_version": "econd2p.contracts.v1",
+    "name": "econ_default",
+    "source": "/path/to/workdir\\econd2p\\econd2p\\standards\\econ_default.yaml",
+    "gate_passed": true,
+    "failures": [],
+    "review_items": [
+      "assumption_review_confirmed"
+    ],
+    "metrics": {
+      "result_row_count": 6,
+      "minimum_observations": 90.0,
+      "contract_error_count": 0,
+      "verdict_label": "ROBUST",
+      "verdict_resolved": true,
+      "decisive_unavailable_count": 0,
+      "decisive_failure_count": 0,
+      "assumption_review_count": 2,
+      "writer_provenance_ok": true,
+      "review_disagreement_count": 0
+    },
+    "rules": [
+      {
+        "id": "contract_clean",
+        "metric": "contract_error_count",
+        "operator": "eq",
+        "expected": 0,
+        "observed": 0,
+        "severity": "gate",
+        "status": "PASS",
+        "message": "Statistical artifacts must satisfy their contracts."
+      },
+      {
+        "id": "verdict_resolved",
+        "metric": "verdict_resolved",
+        "operator": "eq",
+        "expected": true,
+        "observed": true,
+        "severity": "gate",
+        "status": "PASS",
+        "message": "Decisive checks must resolve before substantive writing."
+      },
+      {
+        "id": "decisive_results_available",
+        "metric": "decisive_unavailable_count",
+        "operator": "eq",
+        "expected": 0,
+        "observed": 0,
+        "severity": "gate",
+        "status": "PASS",
+        "message": "Every decisive statistical gate must have a result or an explicit waiver."
+      },
+      {
+        "id": "decisive_failures_absent",
+        "metric": "decisive_failure_count",
+        "operator": "eq",
+        "expected": 0,
+        "observed": 0,
+        "severity": "gate",
+        "status": "PASS",
+        "message": "A decisive statistical failure blocks advancement unless explicitly waived."
+      },
+      {
+        "id": "results_nonempty",
+        "metric": "result_row_count",
+        "operator": "ge",
+        "expected": 1,
+        "observed": 6,
+        "severity": "gate",
+        "status": "PASS",
+        "message": "The tidy results artifact must contain at least one row."
+      },
+      {
+        "id": "writer_numeric_provenance",
+        "metric": "writer_provenance_ok",
+        "operator": "eq",
+        "expected": true,
+        "observed": true,
+        "severity": "gate",
+        "status": "PASS",
+        "message": "Every empirical number in the draft must trace to the results artifact."
+      },
+      {
+        "id": "sample_size_review",
+        "metric": "minimum_observations",
+        "operator": "ge",
+        "expected": 30,
+        "observed": 90.0,
+        "severity": "review",
+        "status": "PASS",
+        "message": "Smaller effective samples require explicit finite-sample justification."
+      },
+      {
+        "id": "reviewer_disagreement",
+        "metric": "review_disagreement_count",
+        "operator": "eq",
+        "expected": 0,
+        "observed": 0,
+        "severity": "review",
+        "status": "PASS",
+        "message": "Reviewer disagreement requires a recorded disposition."
+      },
+      {
+        "id": "assumption_review_confirmed",
+        "metric": "assumption_review_count",
+        "operator": "eq",
+        "expected": 0,
+        "observed": 2,
+        "severity": "review",
+        "status": "REVIEW",
+        "message": "Each non-testable identifying assumption requires a recorded human confirmation."
+      }
+    ]
+  },
+  "reviews": {},
+  "decisions": [],
+  "problems": [],
+  "contract_issues": []
+}
