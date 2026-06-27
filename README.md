@@ -66,7 +66,7 @@ python -X utf8 -m unittest discover -s tests -p "test_*.py" -v
 
 Stata is found automatically (StataMP/SE/BE) or via `ECOND2P_STATA`. Reviewer
 models via `ECOND2P_GPT` / `ECOND2P_GEMINI` / `ECOND2P_CLAUDE`. The proxy base URL is
-set via `ECOND2P_PROXY_BASE` and the key is read from `OPENAI_API_KEY`.
+set via `ECOND2P_PROXY_BASE` and the key is set via `ECOND2P_PROXY_BASE` and the key is read from `OPENAI_API_KEY`.
 
 ## Bounded execution and escalation
 
