@@ -24,7 +24,7 @@ def find_stata() -> str | None:
     if env and os.path.isfile(env):
         return env
     for base in (r"C:\Program Files", r"C:\Program Files (x86)"):
-        for version in ("Stata19", "Stata18", "Stata17", "Stata16", "Stata15"):
+        for version in (f"Stata{v}" for v in range(19, 14, -1)):
             for executable in ("StataMP-64.exe", "StataSE-64.exe", "StataBE-64.exe", "Stata-64.exe"):
                 path = os.path.join(base, version, executable)
                 if os.path.isfile(path):
@@ -280,5 +280,6 @@ def run(config_path: str, run_stata: bool = True, do_review: bool = True,
     with open(paths["report"], "w", encoding="utf-8") as handle:
         json.dump(report, handle, ensure_ascii=False, indent=2)
     return report
+
 
 
